@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Certificate of Gratitude · Lucy Njeri & Joseph Macharia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  /* Specific styles just for the certificate */
+  body { background: var(--navy-900); }
+  
+  .cert-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 60px;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212, 175, 55, .15), transparent 70%);
+  }
+
+  .cert-actions {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* The actual Certificate Paper */
+  .certificate {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    background: #fdf8ec;
+    padding: 60px 50px;
+    text-align: center;
+    color: #2a2418;
+    border-radius: 8px;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.6);
+    border: 1px solid rgba(212, 175, 55, 0.8);
+    overflow: hidden;
+  }
+
+  /* Inner gold border */
+  .certificate::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 3px double #c4a032;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* Corner accents */
+  .certificate::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(196, 160, 50, 0.4);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .cert-kicker {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #8a6f24;
+    margin-bottom: 15px;
+  }
+
+  .certificate h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #5c4712;
+    margin: 0 0 20px;
+    line-height: 1.1;
+  }
+
+  .cert-presented {
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    color: #6b5a32;
+    margin-bottom: 15px;
+    font-style: italic;
+  }
+
+  .cert-names {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #101a35;
+    font-weight: 700;
+    margin: 0 0 25px;
+    line-height: 1.2;
+  }
+
+  .cert-reason {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #4a3e24;
+    max-width: 650px;
+    margin: 0 auto 40px;
+  }
+
+  .cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 50px;
+    padding: 0 40px;
+  }
+
+  .cert-sig {
+    text-align: center;
+    width: 250px;
+  }
+
+  .cert-sig-line {
+    border-top: 1px solid #8a6f24;
+    margin-bottom: 8px;
+  }
+
+  .cert-sig-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: #5c4712;
+    font-weight: 600;
+  }
+
+  .cert-sig-title {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: #8a6f24;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* The Gold Seal */
+  .cert-seal {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #f7e597, #c4a032 40%, #8a6f24);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2), inset 0 0 10px rgba(255,255,255,0.3);
+    border: 2px dashed #fdf8ec;
+    transform: rotate(-10deg);
+  }
+
+  .cert-seal span {
+    font-family: var(--serif);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .cert-signature-script {
+    font-family: var(--script);
+    font-size: 2.5rem;
+    color: #101a35;
+    margin-bottom: -10px;
+  }
+
+  /* Printing styles - hides nav/buttons, keeps only the certificate */
+  @media print {
+    body { background: #fff; padding: 0; margin: 0; }
+    .nav, .cert-actions, .footer, #stars { display: none !important; }
+    .cert-page { padding: 0; min-height: auto; }
+    .certificate { 
+      box-shadow: none; 
+      border: 4px solid #c4a032; 
+      max-width: 100%;
+      page-break-inside: avoid;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cert-footer { flex-direction: column; align-items: center; gap: 30px; padding: 0; }
+    .cert-seal { order: -1; margin-bottom: 20px; }
+  }
+</style>
+</head>
+<body data-page="certificate">
+
+  <div class="progress-bar"><span id="progress"></span></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">JN</span>
+      <span class="brand-text">John Ndegwa <em>Macharia</em></span>
+    </a>
+    <nav>
+      <a href="index.html">← Journey</a>
+      <a href="gratitude.html">Letter</a>
+      <a href="certificate.html" class="nav-cta" style="pointer-events: none; opacity: 0.8;">Certificate</a>
+    </nav>
+  </header>
+
+  <main class="cert-page">
+
+    <!-- Action Buttons (Hidden when printing) -->
+    <div class="cert-actions">
+      <button onclick="window.print()" class="btn btn-gold">🖨️ Print / Save as PDF</button>
+      <a href="gratitude.html" class="btn btn-ghost">← Back to Letter</a>
+    </div>
+
+    <!-- The Certificate -->
+    <div class="certificate">
+      <p class="cert-kicker">Zetech University · Graduation</p>
+      <h1>Certificate of Gratitude</h1>
+      
+      <p class="cert-presented">Proudly presented to</p>
+      <h2 class="cert-names">Lucy Njeri &amp; Joseph Macharia</h2>
+      
+      <p class="cert-reason">
+        For the countless sacrifices, the sleepless nights, the unwavering prayers, 
+        and the endless love that made the graduation of your son, 
+        <strong>John Ndegwa Macharia</strong>, possible. 
+        This certificate is a symbol of a debt that can never be repaid.
+      </p>
+
+      <div class="cert-footer">
+        <div class="cert-sig">
+          <p class="cert-sig-title" style="margin-bottom: 5px;">Dated this day</p>
+          <div class="cert-sig-line"></div>
+          <p class="cert-sig-name" id="cert-date">Graduation Day</p>
+        </div>
+
+        <div class="cert-seal">
+          <span>Seal of<br/>Endless<br/>Love</span>
+        </div>
+
+        <div class="cert-sig">
+          <p class="cert-signature-script">John N. Macharia</p>
+          <div class="cert-sig-line"></div>
+          <p class="cert-sig-name">John Ndegwa Macharia</p>
+          <p class="cert-sig-title">Your Son</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Automatically insert today's date into the certificate
+    const dateEl = document.getElementById('cert-date');
+    if (dateEl) {
+      const today = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      dateEl.textContent = today.toLocaleDateString('en-KE', options);
+    }
+  </script>
+</body>
+</html>
